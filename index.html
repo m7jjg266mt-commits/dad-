@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ёлка для папы 🎄</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(160deg, #0a2e1f, #134e2c, #1e6b3a, #0f3d24);
+    background-size: 400% 400%;
+    animation: forest 16s ease infinite;
+    color: #fff;
+    padding: 20px;
+    overflow: hidden;
+    position: relative;
+  }
+  @keyframes forest {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  body::before {
+    content: "✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦";
+    position: absolute;
+    top: -30px;
+    left: 0;
+    width: 100%;
+    font-size: 24px;
+    color: rgba(255, 215, 0, 0.15);
+    letter-spacing: 55px;
+    animation: snow 22s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes snow {
+    0% { transform: translateY(-30px); }
+    100% { transform: translateY(110vh); }
+  }
+
+  .scene {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .tree {
+    position: relative;
+    width: 280px;
+    height: 360px;
+    margin-bottom: 10px;
+  }
+
+  .tier {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-bottom: 120px solid #1e7a3f;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+  }
+  .tier-1 { top: 0; border-left-width: 70px; border-right-width: 70px; border-bottom: 100px solid #2a9d55; }
+  .tier-2 { top: 70px; border-left-width: 95px; border-right-width: 95px; border-bottom: 120px solid #238a49; }
+  .tier-3 { top: 150px; border-left-width: 120px; border-right-width: 120px; border-bottom: 130px solid #1c733c; }
+
+  .trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 50px;
+    background: #5a3a1a;
+    border-radius: 4px;
+  }
+
+  .star-top {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255,215,0,0.8);
+    animation: twinkle 2s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+    50% { opacity: 0.7; transform: translateX(-50%) scale(1.1); }
+  }
+
+  .ball {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: rgba(255,255,255,0.9);
+    z-index: 3;
+  }
+  .ball:hover { transform: scale(1.15); }
+  .ball.active {
+    box-shadow: 0 0 25px 8px rgba(255,215,0,0.8);
+    transform: scale(1.15);
+  }
+
+  .ball-1 { top: 40px; left: 95px; background: radial-gradient(circle at 35% 30%, #ffe0e0, #ff6b6b 60%, #b02b2b); }
+  .ball-2 { top: 110px; left: 45px; background: radial-gradient(circle at 35% 30%, #fff5d6, #ffd700 60%, #b38f00); }
+  .ball-3 { top: 115px; right: 45px; background: radial-gradient(circle at 35% 30%, #d6f5ff, #4dc3ff 60%, #0077b3); }
+  .ball-4 { top: 195px; left: 65px; background: radial-gradient(circle at 35% 30%, #e6d6ff, #a66bff 60%, #5a2bb0); }
+  .ball-5 { top: 200px; right: 65px; background: radial-gradient(circle at 35% 30%, #d9ffe6, #4dd88a 60%, #1a8a4a); }
+
+  .card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 22px;
+    padding: 26px 30px;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    min-height: 110px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+  }
+  #message {
+    font-size: 19px;
+    line-height: 1.55;
+    color: #f5ffe9;
+    text-shadow: 0 1px 8px rgba(0, 40, 20, 0.6);
+  }
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="tree" id="tree">
+    <div class="star-top">⭐</div>
+    <div class="tier tier-1"></div>
+    <div class="tier tier-2"></div>
+    <div class="tier tier-3"></div>
+    <div class="trunk"></div>
+
+    <div class="ball ball-1" onclick="openBall(1, this)">1</div>
+    <div class="ball ball-2" onclick="openBall(2, this)">2</div>
+    <div class="ball ball-3" onclick="openBall(3, this)">3</div>
+    <div class="ball ball-4" onclick="openBall(4, this)">4</div>
+    <div class="ball ball-5" onclick="openBall(5, this)">5</div>
+  </div>
+
+  <div class="card">
+    <div id="message">Нажми на шарик на ёлке 🎄</div>
+  </div>
+</div>
+
+<script>
+const messages = {
+  1: "Спасибо за всё",
+  2: "Ты лучший папа",
+  3: "Я тебя люблю",
+  4: "Пусть у тебя всё будет хорошо",
+  5: "С Новым годом, папа! 🎄"
+};
+
+function openBall(num, el) {
+  el.classList.add('active');
+  el.textContent = '✓';
+  document.getElementById('message').textContent = messages[num];
+}
+</script>
+
+</body>
+</html>
